@@ -190,7 +190,12 @@ export function SqueletteStatistiques() {
     <Squelette>
       <EnTetePage
         titre={<Barre l="10rem" />}
-        action={<Bloc className="h-11 w-11 shrink-0" />}
+        action={
+          <div className="flex gap-2">
+            <Bloc className="h-11 w-11" />
+            <Bloc className="h-11 w-11" />
+          </div>
+        }
       />
       <Bloc className="mb-6 h-11 lg:max-w-[520px]" />
       <div className="mb-7 flex items-center justify-between gap-3 lg:max-w-[520px]">
@@ -270,6 +275,61 @@ export function SqueletteStatistiques() {
                   <div className="mt-2 h-1.5 rounded-[3px] bg-trait-vif/60" />
                 </div>
               ))}
+            </div>
+          </Carte>
+        </Colonne>
+      </Colonnes>
+    </Squelette>
+  );
+}
+
+export function SquelettePompes() {
+  const serie = { valeur: <Barre l="4rem" />, libelle: <Barre l="5.5rem" /> };
+  return (
+    <Squelette>
+      <EnTetePage
+        avant={
+          <p className="mb-3 text-[14px]">
+            <Barre l="6rem" />
+          </p>
+        }
+        surtitre={<Barre l="8rem" />}
+        titre={<Barre l="14rem" />}
+        action={<Bloc className="h-11 w-11 shrink-0" />}
+      />
+      <Colonnes>
+        <Colonne>
+          <ChiffreVedette libelle={<Barre l="5rem" />} valeur={<Barre l="5rem" />} unite="">
+            <Bloc className="mt-4 h-2" />
+            <p className="mt-2.5 text-[13px]">
+              <Barre l="10rem" />
+            </p>
+            <PaireStats gauche={serie} droite={serie} />
+          </ChiffreVedette>
+          <Carte>
+            <TitreSection titre={<Barre l="6.5rem" />} />
+            <div className="boite p-4">
+              <div className="mb-3 flex items-center justify-between">
+                <Bloc className="h-10 w-11" />
+                <p className="text-[15px]">
+                  <Barre l="8rem" />
+                </p>
+                <Bloc className="h-10 w-11" />
+              </div>
+              <div className="grid grid-cols-7 gap-1 pt-[25px]">
+                {Array.from({ length: 35 }, (_, i) => (
+                  <Bloc key={i} className="h-12" />
+                ))}
+              </div>
+            </div>
+          </Carte>
+        </Colonne>
+        <Colonne>
+          <Carte>
+            <TitreSection titre={<Barre l="4.5rem" />} />
+            <CasesStats />
+            <div className="boite mt-3 p-4">
+              <Bloc className="h-[199px]" />
             </div>
           </Carte>
         </Colonne>
@@ -450,6 +510,7 @@ const PAR_PAGE: Record<string, () => ReactElement> = {
   "/": SqueletteAccueil,
   "/journal": SqueletteJournal,
   "/statistiques": SqueletteStatistiques,
+  "/pompes": SquelettePompes,
   "/chronometre": SqueletteChronometre,
   "/profil": SqueletteProfil,
   "/seance": SqueletteSeance,

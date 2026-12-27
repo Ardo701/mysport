@@ -371,25 +371,56 @@ export function EnTetePage({
 }
 
 /**
- * Bouton carré d'action principale, en tête de page : ajouter une séance.
- * Un lien, puisqu'il mène à une autre page.
+ * Bouton carré en tête de page. Un lien, puisqu'il mène à une autre page.
+ * Plein pour l'action principale (ajouter une séance), discret pour les autres.
  */
 export function ActionTete({
   href,
   libelle,
+  discret = false,
   children,
 }: {
   href: string;
   libelle: string;
+  discret?: boolean;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
       aria-label={libelle}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-doux bg-accent text-sur-accent transition-colors hover:bg-accent-appui"
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-doux transition-colors ${
+        discret
+          ? "border border-trait bg-surface text-encre hover:bg-creux"
+          : "bg-accent text-sur-accent hover:bg-accent-appui"
+      }`}
     >
       {children}
     </Link>
+  );
+}
+
+/** Flèche de part et d'autre d'une période : semaine ou mois, avant ou après. */
+export function BoutonFleche({
+  libelle,
+  disabled,
+  onClick,
+  children,
+}: {
+  libelle: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={libelle}
+      disabled={disabled}
+      onClick={onClick}
+      className="flex h-10 w-11 shrink-0 items-center justify-center rounded-doux border border-trait bg-surface text-encre transition-colors hover:bg-creux disabled:cursor-not-allowed disabled:opacity-30"
+    >
+      {children}
+    </button>
   );
 }

@@ -80,6 +80,11 @@ export function libelleMois(dateISO: string, langue: Langue): string {
   return formater(dateISO, langue, { month: "long", year: "numeric" });
 }
 
+/** « janv. », « Jan ». */
+export function libelleMoisCourt(dateISO: string, langue: Langue): string {
+  return formater(dateISO, langue, { month: "short" });
+}
+
 /** Premier jour du mois de la date, décalé de `mois` mois. */
 export function debutDeMois(dateISO: string, mois = 0): string {
   const [a, m] = dateISO.split("-").map(Number);

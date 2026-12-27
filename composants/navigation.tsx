@@ -62,6 +62,8 @@ function estActif(chemin: string, href: string) {
   if (href === "/") return chemin === "/";
   // La saisie d'une séance n'a pas d'onglet à elle : c'est une page du journal.
   if (href === "/journal" && chemin.startsWith("/seance")) return true;
+  // De même, l'objectif de pompes s'ouvre depuis les statistiques.
+  if (href === "/statistiques" && chemin === "/pompes") return true;
   return chemin.startsWith(href);
 }
 

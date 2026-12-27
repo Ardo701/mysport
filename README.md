@@ -43,6 +43,9 @@
   month, 3 months, a year or the whole history: averages, one bar per week, the
   month's calendar, the most frequent exercises. Everywhere, the share of
   calories that goes to strength training and to cardio.
+- **Push-up goal.** At least 50 push-ups a day, every day of the year: today's
+  count, the current streak, the month and the whole year at a glance. Nothing
+  to fill in, the push-ups are read from the workouts.
 - **Timer.** An interval timer: work time, rest time, number of rounds. It
   beeps at every change, counts down the last three seconds and keeps the
   screen awake.
@@ -160,7 +163,7 @@ If it is missing, the build log says so.
 ```
 app/
   (app)/            signed-in pages: home, log, workout, statistics,
-                    timer, profile
+                    push-up goal, timer, profile
   bienvenue/        first visit: first name and first weigh-in
   connexion/        sign-in
 composants/         UI: buttons, selectors, lists, exercise picker
@@ -171,7 +174,7 @@ convex/
   pesees.ts         weigh-ins, and recalculating the workouts they affect
   migrations.ts     data backfills run on deployment
   schema.ts         data model
-lib/                client side: dates, totals, timer, sounds
+lib/                client side: dates, totals, push-up goal, timer, sounds
 scripts/            deployment, auth keys, icons
 docs/captures/      the screenshots in this file
 ```

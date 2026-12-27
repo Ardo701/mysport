@@ -82,6 +82,17 @@ export function IconeCoche(p: Props) {
   );
 }
 
+/** Une cible : l'objectif à atteindre. */
+export function IconeCible(p: Props) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.7" />
+      <path d="M12 12h.01" />
+    </Svg>
+  );
+}
+
 export function IconePlus(p: Props) {
   return (
     <Svg {...p}>

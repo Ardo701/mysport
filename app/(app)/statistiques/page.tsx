@@ -4,12 +4,13 @@ import { useQuery } from "convex/react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/convex/_generated/api";
 import { ChiffreVedette, GrilleStats, PaireStats, Stat } from "@/composants/jauges";
-import { IconeChevronDroite, IconeChevronGauche, IconePlus } from "@/composants/icones";
+import { IconeChevronDroite, IconeChevronGauche, IconeCible, IconePlus } from "@/composants/icones";
 import { useLangue, type Langue } from "@/composants/langue";
 import { DetailSeance, LigneRepos, LigneSeance } from "@/composants/seance";
 import { SqueletteStatistiques } from "@/composants/squelettes";
 import {
   ActionTete,
+  BoutonFleche,
   BoutonLien,
   Carte,
   Colonne,
@@ -74,16 +75,16 @@ export default function PageStatistiques() {
 
   if (!aujourdhui || seances === undefined) return <SqueletteStatistiques />;
 
-  const ajouter = (
-    <ActionTete href="/seance" libelle={t("Ajouter une séance", "Add a workout")}>
-      <IconePlus className="h-[22px] w-[22px]" />
+  const objectif = (
+    <ActionTete href="/pompes" libelle={t("Objectif pompes", "Push-up goal")} discret>
+      <IconeCible className="h-[22px] w-[22px]" />
     </ActionTete>
   );
 
   if (seances.length === 0) {
     return (
       <div className="lg:max-w-[640px]">
-        <EnTetePage titre={t("Statistiques", "Statistics")} />
+        <EnTetePage titre={t("Statistiques", "Statistics")} action={objectif} />
         <EtatVide
           titre={t("Pas encore de statistiques", "No statistics yet")}
           detail={t(
@@ -107,7 +108,17 @@ export default function PageStatistiques() {
 
   return (
     <div>
-      <EnTetePage titre={t("Statistiques", "Statistics")} action={ajouter} />
+      <EnTetePage
+        titre={t("Statistiques", "Statistics")}
+        action={
+          <div className="flex gap-2">
+            {objectif}
+            <ActionTete href="/seance" libelle={t("Ajouter une séance", "Add a workout")}>
+              <IconePlus className="h-[22px] w-[22px]" />
+            </ActionTete>
+          </div>
+        }
+      />
 
       <Onglets
         className="mb-6 lg:max-w-[520px]"
@@ -413,30 +424,6 @@ function comparaison(kcal: number, avant: number, langue: Langue): ReactNode {
       {fr ? "par rapport à la semaine précédente" : "compared with the week before"} (
       {nombre(avant, langue)} kcal)
     </>
-  );
-}
-
-function BoutonFleche({
-  libelle,
-  disabled,
-  onClick,
-  children,
-}: {
-  libelle: string;
-  disabled: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={libelle}
-      disabled={disabled}
-      onClick={onClick}
-      className="flex h-10 w-11 shrink-0 items-center justify-center rounded-doux border border-trait bg-surface text-encre transition-colors hover:bg-creux disabled:cursor-not-allowed disabled:opacity-30"
-    >
-      {children}
-    </button>
   );
 }
 
