@@ -39,7 +39,7 @@ export function Coquille({ children }: { children: ReactNode }) {
     <>
       <BarreLaterale prenom={profil.prenom} />
       <div className="lg:pl-[248px]">
-        <main className="mx-auto min-h-dvh w-full max-w-[560px] px-5 pb-28 pt-[max(1.25rem,env(safe-area-inset-top))] lg:max-w-[1180px] lg:px-10 lg:pb-16 lg:pt-9 xl:px-14">
+        <main className="mx-auto min-h-dvh w-full max-w-[560px] px-5 pb-28 pt-[var(--haut-page)] lg:max-w-[1180px] lg:px-10 lg:pb-16 lg:pt-9 xl:px-14">
           {children}
         </main>
       </div>

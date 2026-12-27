@@ -87,6 +87,27 @@
   --color-rouge: #cf3722;
 }
 
+/*
+ * Où commence le contenu en haut de l'écran.
+ *
+ * Installée sur un iPhone, l'application passe sous la barre d'état. Depuis
+ * iOS 27, le système pose un flou sur tout ce qui s'y trouve, et il déborde
+ * d'environ 35 px sous la barre. Une page web ne peut pas le retirer (bug
+ * WebKit 324438) : le contenu commence donc plus bas que lui. Le @supports ne
+ * retient que Safari sur iPhone et iPad.
+ */
+:root {
+  --haut-page: max(1.25rem, env(safe-area-inset-top));
+}
+
+@media (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --haut-page: calc(env(safe-area-inset-top) + 2.25rem);
+    }
+  }
+}
+
 html,
 body {
   background-color: var(--color-fond);

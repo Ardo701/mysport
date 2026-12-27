@@ -95,35 +95,55 @@ export function ChoixExercices({
       ouverte={ouverte}
       onFermer={onFermer}
       titre={t("Ajouter des exercices", "Add exercises")}
+      outils={
+        <>
+          <input
+            type="search"
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
+            placeholder={t("Rechercher : squat, course, pompes…", "Search: squat, running, push-ups…")}
+            className="champ !font-sans"
+            aria-label={t("Rechercher un exercice", "Search for an exercise")}
+          />
+
+          <div className="-mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5">
+            {[null, ...GROUPES].map((g) => (
+              <button
+                key={g ?? "tous"}
+                type="button"
+                onClick={() => setGroupe(g)}
+                aria-pressed={groupe === g}
+                className={`h-9 shrink-0 rounded-doux px-3.5 text-[13px] transition-colors ${
+                  groupe === g
+                    ? "bg-accent font-semibold text-sur-accent"
+                    : "bg-creux font-medium text-brume hover:text-encre"
+                }`}
+              >
+                {g === null ? t("Tous", "All") : libelleGroupe(g, langue)}
+              </button>
+            ))}
+          </div>
+        </>
+      }
+      pied={
+        <Bouton
+          taille="large"
+          disabled={selection.length === 0}
+          onClick={() => {
+            onAjouter(selection);
+            onFermer();
+          }}
+        >
+          {selection.length === 0
+            ? t("Coche un ou plusieurs exercices", "Tick one or more exercises")
+            : t(
+                `Ajouter ${selection.length} exercice${selection.length > 1 ? "s" : ""}`,
+                `Add ${selection.length} exercise${selection.length > 1 ? "s" : ""}`,
+              )}
+        </Bouton>
+      }
     >
-      <input
-        type="search"
-        value={recherche}
-        onChange={(e) => setRecherche(e.target.value)}
-        placeholder={t("Rechercher : squat, course, pompes…", "Search: squat, running, push-ups…")}
-        className="champ !font-sans"
-        aria-label={t("Rechercher un exercice", "Search for an exercise")}
-      />
-
-      <div className="-mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5 pb-1">
-        {[null, ...GROUPES].map((g) => (
-          <button
-            key={g ?? "tous"}
-            type="button"
-            onClick={() => setGroupe(g)}
-            aria-pressed={groupe === g}
-            className={`h-9 shrink-0 rounded-doux px-3.5 text-[13px] transition-colors ${
-              groupe === g
-                ? "bg-accent font-semibold text-sur-accent"
-                : "bg-creux font-medium text-brume hover:text-encre"
-            }`}
-          >
-            {g === null ? t("Tous", "All") : libelleGroupe(g, langue)}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-4 space-y-6">
+      <div className="space-y-6">
         {parGroupe.map(({ groupe: g, exercices }) => (
           <div key={g}>
             <p className="mb-1 text-[13px] font-semibold">{libelleGroupe(g, langue)}</p>
@@ -222,24 +242,6 @@ export function ChoixExercices({
           </ul>
         </div>
       )}
-
-      <div className="sticky -bottom-5 -mx-5 mt-6 border-t border-trait bg-surface px-5 py-4">
-        <Bouton
-          taille="large"
-          disabled={selection.length === 0}
-          onClick={() => {
-            onAjouter(selection);
-            onFermer();
-          }}
-        >
-          {selection.length === 0
-            ? t("Coche un ou plusieurs exercices", "Tick one or more exercises")
-            : t(
-                `Ajouter ${selection.length} exercice${selection.length > 1 ? "s" : ""}`,
-                `Add ${selection.length} exercise${selection.length > 1 ? "s" : ""}`,
-              )}
-        </Bouton>
-      </div>
     </Feuille>
   );
 }

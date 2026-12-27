@@ -36,7 +36,7 @@ export default function PageConnexion() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[560px] flex-col px-6 pb-10 pt-[max(3rem,env(safe-area-inset-top))] lg:justify-center lg:pb-16 lg:pt-16">
+    <main className="mx-auto flex min-h-dvh max-w-[560px] flex-col px-6 pb-10 pt-[max(3rem,var(--haut-page))] lg:justify-center lg:pb-16 lg:pt-16">
       <header>
         <h1 className="titre text-[44px] font-bold leading-[0.95] tracking-tight">
           MySport

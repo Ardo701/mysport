@@ -62,7 +62,7 @@ export default function PageBienvenue() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh max-w-[560px] px-6 pb-10 pt-[max(3rem,env(safe-area-inset-top))] lg:pb-16 lg:pt-16">
+    <main className="mx-auto min-h-dvh max-w-[560px] px-6 pb-10 pt-[max(3rem,var(--haut-page))] lg:pb-16 lg:pt-16">
       <header className="mb-8">
         <p className="mb-1.5 text-[13px] font-medium text-brume">{t("Bienvenue", "Welcome")}</p>
         <h1 className="titre text-[30px] font-bold leading-[1.05]">
