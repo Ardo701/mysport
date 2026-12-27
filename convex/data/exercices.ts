@@ -230,7 +230,7 @@ export const EXERCICES: Exercice[] = [
     ["mountain-climbers", "Mountain climbers", "Mountain climbers", 8, "poids-du-corps"],
   ]),
   ...groupe("Abdos et gainage", "maintien", [
-    ["planche", "Planche", "Plank", 3.8, "poids-du-corps"],
+    ["planche", "Gainage", "Plank", 3.8, "poids-du-corps"],
     ["gainage-lateral", "Gainage latéral", "Side plank", 3.8, "poids-du-corps"],
     ["hollow-body", "Hollow body", "Hollow body hold", 3.8, "poids-du-corps"],
     ["abdos-en-v", "Abdos en V", "V-sit hold", 3.8, "poids-du-corps"],

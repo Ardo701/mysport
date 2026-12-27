@@ -20,7 +20,27 @@
 
 import { internalMutation, type MutationCtx } from "./_generated/server";
 
-const RATTRAPAGES: { nom: string; executer: (ctx: MutationCtx) => Promise<string> }[] = [];
+const RATTRAPAGES: { nom: string; executer: (ctx: MutationCtx) => Promise<string> }[] = [
+  {
+    // La planche ne s'appelait pas « Gainage » dans le catalogue : faute de le
+    // trouver, le gainage ordinaire a été noté en « Gainage latéral ». Les deux
+    // ont le même MET et la même mesure, les calories ne bougent donc pas.
+    nom: "gainage-lateral-en-gainage",
+    async executer(ctx) {
+      let touchees = 0;
+      for (const seance of await ctx.db.query("seances").collect()) {
+        if (!seance.exercices.some((e) => e.exerciceId === "gainage-lateral")) continue;
+        await ctx.db.patch(seance._id, {
+          exercices: seance.exercices.map((e) =>
+            e.exerciceId === "gainage-lateral" ? { ...e, exerciceId: "planche", nom: "Gainage" } : e,
+          ),
+        });
+        touchees += 1;
+      }
+      return `${touchees} séance(s)`;
+    },
+  },
+];
 
 export const appliquer = internalMutation({
   args: {},
