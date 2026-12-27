@@ -299,6 +299,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   animation: pulsation 1.4s ease-in-out infinite;
 }
 
+/* Les squelettes de chargement : assez lent pour ne pas distraire. */
+@keyframes respiration {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.respiration {
+  animation: respiration 1.8s ease-in-out infinite;
+}
+
 @keyframes apparition {
   from {
     opacity: 0;
@@ -316,7 +331,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 @media (prefers-reduced-motion: reduce) {
   .apparition,
-  .pulsation {
+  .pulsation,
+  .respiration {
     animation: none;
   }
 }

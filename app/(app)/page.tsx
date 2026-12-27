@@ -8,10 +8,10 @@ import { GrilleStats, Stat } from "@/composants/jauges";
 import { IconeChevronDroite, IconeChrono, IconePlus } from "@/composants/icones";
 import { useLangue, type Langue } from "@/composants/langue";
 import { LigneSeance } from "@/composants/seance";
+import { SqueletteAccueil } from "@/composants/squelettes";
 import {
   BoutonLien,
   Carte,
-  Chargement,
   Colonne,
   Colonnes,
   EnTetePage,
@@ -44,7 +44,7 @@ export default function PageAccueil() {
   const profil = useQuery(api.profils.monProfil);
   const seances = useQuery(api.seances.mesSeances);
 
-  if (!aujourdhui || !profil || seances === undefined) return <Chargement />;
+  if (!aujourdhui || !profil || seances === undefined) return <SqueletteAccueil />;
 
   const lundi = lundiDeLaSemaine(aujourdhui);
   const semaine = totaux(entre(seances, lundi, ajouterJours(lundi, 6)));

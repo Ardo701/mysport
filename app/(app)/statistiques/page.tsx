@@ -7,11 +7,11 @@ import { ChiffreVedette, GrilleStats, PaireStats, Stat } from "@/composants/jaug
 import { IconeChevronDroite, IconeChevronGauche, IconePlus } from "@/composants/icones";
 import { useLangue, type Langue } from "@/composants/langue";
 import { DetailSeance, LigneRepos, LigneSeance } from "@/composants/seance";
+import { SqueletteStatistiques } from "@/composants/squelettes";
 import {
   ActionTete,
   BoutonLien,
   Carte,
-  Chargement,
   Colonne,
   Colonnes,
   EnTetePage,
@@ -72,7 +72,7 @@ export default function PageStatistiques() {
 
   const seances = useQuery(api.seances.mesSeances);
 
-  if (!aujourdhui || seances === undefined) return <Chargement />;
+  if (!aujourdhui || seances === undefined) return <SqueletteStatistiques />;
 
   const ajouter = (
     <ActionTete href="/seance" libelle={t("Ajouter une séance", "Add a workout")}>

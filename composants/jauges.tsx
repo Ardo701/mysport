@@ -21,8 +21,8 @@ export function Stat({
   unite,
   detail,
 }: {
-  libelle: string;
-  valeur: string | number;
+  libelle: ReactNode;
+  valeur: ReactNode;
   unite?: string;
   detail?: string;
 }) {
@@ -46,8 +46,8 @@ export function PaireStats({
   gauche,
   droite,
 }: {
-  gauche: { valeur: string; unite?: string; libelle: string };
-  droite: { valeur: string; unite?: string; libelle: string };
+  gauche: { valeur: ReactNode; unite?: string; libelle: ReactNode };
+  droite: { valeur: ReactNode; unite?: string; libelle: ReactNode };
 }) {
   return (
     <div className="mt-5 flex border-t border-trait pt-4">
@@ -74,8 +74,8 @@ export function ChiffreVedette({
   unite,
   children,
 }: {
-  libelle: string;
-  valeur: string;
+  libelle: ReactNode;
+  valeur: ReactNode;
   unite: string;
   children?: ReactNode;
 }) {

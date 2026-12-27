@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
-import { useLangue } from "./langue";
 
 /**
  * Groupe de contenu : un titre, puis ce qu'il annonce. Ne dessine rien
@@ -27,7 +26,7 @@ export function TitreSection({
   titre,
   action,
 }: {
-  titre: string;
+  titre: ReactNode;
   action?: ReactNode;
 }) {
   return (
@@ -253,16 +252,6 @@ export function Etiquette({
   );
 }
 
-export function Chargement({ texte }: { texte?: string }) {
-  const { t } = useLangue();
-  return (
-    <div className="flex items-center gap-2.5 py-8 text-[13px] text-brume">
-      <span className="pulsation h-2 w-2 rounded-full bg-accent" />
-      {texte ?? t("Chargement", "Loading")}…
-    </div>
-  );
-}
-
 export function EtatVide({
   titre,
   detail,
@@ -358,7 +347,7 @@ export function EnTetePage({
   action,
   avant,
 }: {
-  surtitre?: string;
+  surtitre?: ReactNode;
   titre: ReactNode;
   detail?: ReactNode;
   action?: ReactNode;

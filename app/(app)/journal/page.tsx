@@ -5,11 +5,11 @@ import { api } from "@/convex/_generated/api";
 import { IconePlus } from "@/composants/icones";
 import { useLangue } from "@/composants/langue";
 import { LigneSeance } from "@/composants/seance";
+import { SqueletteJournal } from "@/composants/squelettes";
 import {
   ActionTete,
   BoutonLien,
   Carte,
-  Chargement,
   EnTetePage,
   EtatVide,
   TitreSection,
@@ -20,7 +20,7 @@ import { compteSeances, nombre, totaux, type Seance } from "@/lib/seances";
 export default function PageJournal() {
   const { langue, t } = useLangue();
   const seances = useQuery(api.seances.mesSeances);
-  if (seances === undefined) return <Chargement />;
+  if (seances === undefined) return <SqueletteJournal />;
 
   // La requête renvoie déjà les séances de la plus récente à la plus
   // ancienne : il suffit de couper la liste à chaque changement de mois.

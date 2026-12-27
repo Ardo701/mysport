@@ -26,11 +26,11 @@ import { ChampNombre } from "@/composants/champ-nombre";
 import { ChoixExercices, type ExerciceChoisi } from "@/composants/choix-exercices";
 import { IconeChevronDroite, IconeChevronGauche, IconeCroix, IconePlus } from "@/composants/icones";
 import { useLangue } from "@/composants/langue";
+import { SqueletteSeance } from "@/composants/squelettes";
 import {
   Bouton,
   BoutonLien,
   Carte,
-  Chargement,
   EnTetePage,
   EtatVide,
   GroupeOptions,
@@ -50,7 +50,7 @@ export default function PageSeance() {
   // L'adresse porte l'identifiant de la séance à modifier : la lire oblige à
   // attendre le navigateur, d'où la frontière de chargement.
   return (
-    <Suspense fallback={<Chargement />}>
+    <Suspense fallback={<SqueletteSeance />}>
       <Formulaire />
     </Suspense>
   );
@@ -104,7 +104,7 @@ function Formulaire() {
     }
   }, [id, existante, pret]);
 
-  if (pesees === undefined || (id && existante === undefined)) return <Chargement />;
+  if (pesees === undefined || (id && existante === undefined)) return <SqueletteSeance />;
   if (id && existante === null) {
     return (
       <EtatVide
@@ -119,7 +119,7 @@ function Formulaire() {
       />
     );
   }
-  if (!pret) return <Chargement />;
+  if (!pret) return <SqueletteSeance />;
 
   const exercices = lignes.map(({ cle: _cle, ...e }) => e);
   const connue = dureeConnue(dureeMin ?? 0, exercices);

@@ -7,8 +7,12 @@ import { api } from "@/convex/_generated/api";
 import { POIDS_MAX, poidsValide } from "@/convex/lib/poids";
 import { ChampNombre } from "@/composants/champ-nombre";
 import { useLangue } from "@/composants/langue";
-import { Bouton, Champ, Chargement, Message } from "@/composants/ui";
+import { SqueletteBienvenue } from "@/composants/squelettes";
+import { Bouton, Champ, Message } from "@/composants/ui";
 import { aujourdhuiISO } from "@/lib/dates";
+
+const CADRE =
+  "mx-auto min-h-dvh max-w-[560px] px-6 pb-10 pt-[max(3rem,var(--haut-page))] lg:pb-16 lg:pt-16";
 
 /**
  * Premier passage : deux questions, pas davantage.
@@ -38,8 +42,8 @@ export default function PageBienvenue() {
 
   if (isLoading || !isAuthenticated || profil === undefined || profil) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-[560px] items-center justify-center px-5">
-        <Chargement />
+      <main className={CADRE}>
+        <SqueletteBienvenue />
       </main>
     );
   }
@@ -62,7 +66,7 @@ export default function PageBienvenue() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh max-w-[560px] px-6 pb-10 pt-[max(3rem,var(--haut-page))] lg:pb-16 lg:pt-16">
+    <main className={CADRE}>
       <header className="mb-8">
         <p className="mb-1.5 text-[13px] font-medium text-brume">{t("Bienvenue", "Welcome")}</p>
         <h1 className="titre text-[30px] font-bold leading-[1.05]">

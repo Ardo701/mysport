@@ -11,12 +11,12 @@ import { ChampNombre } from "@/composants/champ-nombre";
 import { ChiffreVedette } from "@/composants/jauges";
 import { IconeFleche } from "@/composants/icones";
 import { BasculeLangue, useLangue, type Langue } from "@/composants/langue";
+import { SqueletteProfil } from "@/composants/squelettes";
 import { BasculeTheme } from "@/composants/theme";
 import {
   Bouton,
   Carte,
   Champ,
-  Chargement,
   Colonne,
   Colonnes,
   EnTetePage,
@@ -42,7 +42,7 @@ export default function PageProfil() {
     setPrenom(profil.prenom);
   }, [profil]);
 
-  if (!profil || pesees === undefined) return <Chargement />;
+  if (!profil || pesees === undefined) return <SqueletteProfil />;
 
   const modifie = prenom.trim() !== "" && prenom.trim() !== profil.prenom;
 
